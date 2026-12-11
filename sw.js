@@ -1,5 +1,5 @@
-/* PDF MA-VIANA — service worker | cache pdf-ma-viana-v3 */
-const CACHE = 'pdf-ma-viana-v3';
+/* PDF MA-VIANA — service worker | cache pdf-ma-viana-v4 */
+const CACHE = 'pdf-ma-viana-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-1024.png', './icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
