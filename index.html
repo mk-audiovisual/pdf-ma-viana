@@ -26,6 +26,8 @@
         var msg = String(mensagem == null ? "" : mensagem).slice(0, 500) || "Erro sem mensagem";
         var det = detalhe == null ? "" : String(detalhe).slice(0, 2000);
         if(msg.indexOf("erros_mk") !== -1 || det.indexOf("erros_mk") !== -1) return;
+        /* v5: ruido de rede/ServiceWorker nao e defeito do aplicativo (mesmo filtro do 360). */
+        if(/Failed to fetch|Load failed|NetworkError|AbortError|The operation was aborted|ServiceWorker|sw\.js load failed|Failed to update a ServiceWorker/i.test(msg)) return;
         var agora = Date.now();
         if(ultimos[msg] && (agora - ultimos[msg]) < 60000) return;
         ultimos[msg] = agora;
